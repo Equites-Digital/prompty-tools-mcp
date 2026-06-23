@@ -1,6 +1,6 @@
 {
   "name": "@prompty-tools/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Model Context Protocol (MCP) server for the prompty.tools platform - search, fetch, create, and version prompts from your AI client.",
   "keywords": [
     "prompty",
@@ -70,7 +70,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@prompty-tools/core": "^0.4.0",
+    "@prompty-tools/core": "^0.5.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {

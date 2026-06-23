@@ -1,12 +1,15 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { PromptyClient } from "@prompty-tools/core";
+import { constraintCollectionTools } from "./constraint-collections.js";
 import { constraintTools } from "./constraints.js";
 import type { RegisteredTool } from "./definition.js";
 import { libraryTools } from "./libraries.js";
 import { outputTools } from "./outputs.js";
 import { personaTools } from "./personas.js";
 import { promptTools } from "./prompts.js";
+import { queueTools } from "./queues.js";
 import { toErrorResult, toTextResult } from "./results.js";
+import { toneCollectionTools } from "./tone-collections.js";
 import { toneTools } from "./tones.js";
 
 export interface ToolGroup {
@@ -54,6 +57,24 @@ export const toolGroups: readonly ToolGroup[] = [
     title: "Libraries",
     blurb: "Named collections of prompts, with membership management.",
     tools: libraryTools,
+  },
+  {
+    slug: "tone-collections",
+    title: "Tone Collections",
+    blurb: "Named, curated sets of tones for grouping and reuse across prompts.",
+    tools: toneCollectionTools,
+  },
+  {
+    slug: "constraint-collections",
+    title: "Constraint Collections",
+    blurb: "Named, curated sets of constraints for grouping and reuse across prompts.",
+    tools: constraintCollectionTools,
+  },
+  {
+    slug: "queues",
+    title: "Queues",
+    blurb: "Ordered collections of prompts for batch processing, with dequeue and status-marking operations.",
+    tools: queueTools,
   },
 ];
 

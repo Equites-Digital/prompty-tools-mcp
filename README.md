@@ -30,7 +30,7 @@ claude mcp add prompty -e PROMPTY_API_KEY=pk_... -- npx -y @prompty-tools/mcp
 
 ## What it does
 
-On prompty.tools, a prompt is assembled from a **task** plus reusable building blocks - **personas** (versioned), **tones**, **outputs**, **constraints** - referenced by ID. The platform compiles the final prompt text server-side. This server exposes 33 tools across six resources:
+On prompty.tools, a prompt is assembled from a **task** plus reusable building blocks - **personas** (versioned), **tones**, **outputs**, **constraints** - referenced by ID. The platform compiles the final prompt text server-side. This server exposes 50 tools across nine resources:
 
 | Resource | Tools |
 | --- | --- |
@@ -40,6 +40,9 @@ On prompty.tools, a prompt is assembled from a **task** plus reusable building b
 | Outputs | `search_outputs`, `get_output`, `create_output`, `update_output` |
 | Constraints | `search_constraints`, `get_constraint`, `create_constraint`, `update_constraint` |
 | Libraries | `search_libraries`, `get_library`, `list_library_prompts`, `create_library`, `update_library`, `add_prompt_to_library`, `remove_prompt_from_library` |
+| Tone Collections | `search_tone_collections`, `get_tone_collection`, `create_tone_collection`, `update_tone_collection`, `set_tone_collection_items` |
+| Constraint Collections | `search_constraint_collections`, `get_constraint_collection`, `create_constraint_collection`, `update_constraint_collection`, `set_constraint_collection_items` |
+| Queues | `search_queues`, `create_queue`, `list_queue_items`, `add_prompt_to_queue`, `dequeue_queue`, `mark_queue_item`, `remove_queue_item` |
 
 Full input schemas per tool: <https://mcp.prompty.tools>
 
