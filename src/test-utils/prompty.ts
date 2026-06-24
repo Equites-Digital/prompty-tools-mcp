@@ -37,6 +37,18 @@ export interface LibrariesStub extends EntityStub {
   removePrompt: Mock;
 }
 
+export interface QueuesStub {
+  list: Mock;
+  listAll: Mock;
+  create: Mock;
+  listItems: Mock;
+  listAllItems: Mock;
+  addItem: Mock;
+  dequeue: Mock;
+  markItem: Mock;
+  removeItem: Mock;
+}
+
 export interface ClientStub {
   prompts: EntityStub;
   personas: EntityStub;
@@ -44,6 +56,7 @@ export interface ClientStub {
   outputs: EntityStub;
   constraints: EntityStub & { collections: CollectionsStub };
   libraries: LibrariesStub;
+  queues: QueuesStub;
 }
 
 function entityStub(): EntityStub {
@@ -79,6 +92,20 @@ function collectionsStub(): CollectionsStub {
   };
 }
 
+function queuesStub(): QueuesStub {
+  return {
+    list: vi.fn(),
+    listAll: vi.fn(),
+    create: vi.fn(),
+    listItems: vi.fn(),
+    listAllItems: vi.fn(),
+    addItem: vi.fn(),
+    dequeue: vi.fn(),
+    markItem: vi.fn(),
+    removeItem: vi.fn(),
+  };
+}
+
 export function createClientStub(): { stub: ClientStub; client: PromptyClient } {
   const stub: ClientStub = {
     prompts: entityStub(),
@@ -93,6 +120,7 @@ export function createClientStub(): { stub: ClientStub; client: PromptyClient } 
       addPrompt: vi.fn(),
       removePrompt: vi.fn(),
     },
+    queues: queuesStub(),
   };
   return { stub, client: stub as unknown as PromptyClient };
 }
