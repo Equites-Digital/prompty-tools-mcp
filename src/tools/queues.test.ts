@@ -22,8 +22,8 @@ describe("queue tools", () => {
   describe("search_queues", () => {
     it("forwards search params and returns a page result", async () => {
       ctx.stub.queues.list.mockResolvedValue(fakePage([{ id: "q1", name: "My Queue" }]));
-      const result = await callToolOk(ctx.mcp, "search_queues", { search: "my", pageSize: 12 });
-      expect(ctx.stub.queues.list).toHaveBeenCalledWith({ search: "my", pageSize: 12 });
+      const result = await callToolOk(ctx.mcp, "search_queues", { search: "my", page: 2, pageSize: 12 });
+      expect(ctx.stub.queues.list).toHaveBeenCalledWith({ search: "my", page: 2, pageSize: 12 });
       expect(result).toMatchObject({ items: [{ id: "q1", name: "My Queue" }] });
     });
 
@@ -71,8 +71,8 @@ describe("queue tools", () => {
 
     it("forwards status filter", async () => {
       ctx.stub.queues.listItems.mockResolvedValue(fakePage([]));
-      await callToolOk(ctx.mcp, "list_queue_items", { id: "q1", status: "failed", pageSize: 24 });
-      expect(ctx.stub.queues.listItems).toHaveBeenCalledWith("q1", { status: "failed", pageSize: 24 });
+      await callToolOk(ctx.mcp, "list_queue_items", { id: "q1", status: "failed", page: 2, pageSize: 24 });
+      expect(ctx.stub.queues.listItems).toHaveBeenCalledWith("q1", { status: "failed", page: 2, pageSize: 24 });
     });
 
     it("rejects an invalid status value", async () => {
